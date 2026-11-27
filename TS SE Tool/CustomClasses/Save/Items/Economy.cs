@@ -29,7 +29,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal SCS_Float game_time_secs { get; set; } = 0;
 
-        internal int game_time_initial { get; set; } = 0;
+        internal int? game_time_initial { get; set; } = 0;
         internal int achievements_added { get; set; } = 0;
 
         internal bool new_game { get; set; } = false;
@@ -316,7 +316,7 @@ namespace TS_SE_Tool.Save.Items
 
                         case "game_time_initial":
                             {
-                                game_time_initial = int.Parse(dataLine);
+                                game_time_initial = dataLine == "nil" ? (int?)null : int.Parse(dataLine);
                                 break;
                             }
 
@@ -1170,7 +1170,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" game_time: " + game_time.ToString());
             returnSB.AppendLine(" game_time_secs: " + game_time_secs.ToString());
 
-            returnSB.AppendLine(" game_time_initial: " + game_time_initial.ToString());
+            returnSB.AppendLine(" game_time_initial: " + (game_time_initial == null ? "nil" : game_time_initial.ToString()));
 
             returnSB.AppendLine(" achievements_added: " + achievements_added.ToString());
 
