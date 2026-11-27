@@ -108,7 +108,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal Vector_3i stored_start_tollgate_pos { get; set; } = new Vector_3i();
 
-        internal int stored_tutorial_state { get; set; } = 0;
+        internal int? stored_tutorial_state { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
 
         internal List<string> stored_map_actions { get; set; } = new List<string>();
 
@@ -181,13 +181,13 @@ namespace TS_SE_Tool.Save.Items
         internal string bus_job_log { get; set; } = "";
 
         internal int bus_experience_points { get; set; } = 0;
-        internal int bus_total_distance { get; set; } = 0;
-        internal int bus_finished_job_count { get; set; } = 0;
-        internal int bus_cancelled_job_count { get; set; } = 0;
-        internal int bus_total_passengers { get; set; } = 0;
-        internal int bus_total_stops { get; set; } = 0;
-        internal int bus_game_time { get; set; } = 0;
-        internal int bus_playing_time { get; set; } = 0;
+        internal int? bus_total_distance { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_finished_job_count { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_cancelled_job_count { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_total_passengers { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_total_stops { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_game_time { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
+        internal int? bus_playing_time { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
 
         //v1.49
 
@@ -1282,7 +1282,8 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" stored_start_tollgate_pos: " + stored_start_tollgate_pos.ToString());
 
-            returnSB.AppendLine(" stored_tutorial_state: " + stored_tutorial_state.ToString());
+            if (stored_tutorial_state != null)
+                returnSB.AppendLine(" stored_tutorial_state: " + stored_tutorial_state.ToString());
 
             returnSB.AppendLine(" stored_map_actions: " + stored_map_actions.Count);
             for (int i = 0; i < stored_map_actions.Count; i++)
@@ -1397,16 +1398,23 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" bus_experience_points: " + bus_experience_points.ToString());
 
-            returnSB.AppendLine(" bus_total_distance: " + bus_total_distance.ToString());
+            if (bus_total_distance != null)
+                returnSB.AppendLine(" bus_total_distance: " + bus_total_distance.ToString());
 
-            returnSB.AppendLine(" bus_finished_job_count: " + bus_finished_job_count.ToString());
-            returnSB.AppendLine(" bus_cancelled_job_count: " + bus_cancelled_job_count.ToString());
+            if (bus_finished_job_count != null)
+                returnSB.AppendLine(" bus_finished_job_count: " + bus_finished_job_count.ToString());
+            if (bus_cancelled_job_count != null)
+                returnSB.AppendLine(" bus_cancelled_job_count: " + bus_cancelled_job_count.ToString());
 
-            returnSB.AppendLine(" bus_total_passengers: " + bus_total_passengers.ToString());
-            returnSB.AppendLine(" bus_total_stops: " + bus_total_stops.ToString());
+            if (bus_total_passengers != null)
+                returnSB.AppendLine(" bus_total_passengers: " + bus_total_passengers.ToString());
+            if (bus_total_stops != null)
+                returnSB.AppendLine(" bus_total_stops: " + bus_total_stops.ToString());
 
-            returnSB.AppendLine(" bus_game_time: " + bus_game_time.ToString());
-            returnSB.AppendLine(" bus_playing_time: " + bus_playing_time.ToString());
+            if (bus_game_time != null)
+                returnSB.AppendLine(" bus_game_time: " + bus_game_time.ToString());
+            if (bus_playing_time != null)
+                returnSB.AppendLine(" bus_playing_time: " + bus_playing_time.ToString());
 
             WriteUnidentifiedLines(returnSB);
 

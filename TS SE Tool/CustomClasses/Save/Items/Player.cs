@@ -64,7 +64,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal int driving_time { get; set; } = 0;
 
-        internal int sleeping_count { get; set; } = 0;
+        internal int? sleeping_count { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
 
         internal int free_roam_distance { get; set; } = 0;
 
@@ -482,7 +482,8 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" current_bus_job: " + current_bus_job);
             returnSB.AppendLine(" selected_job: " + selected_job);
             returnSB.AppendLine(" driving_time: " + driving_time.ToString());
-            returnSB.AppendLine(" sleeping_count: " + sleeping_count.ToString());
+            if (sleeping_count != null)
+                returnSB.AppendLine(" sleeping_count: " + sleeping_count.ToString());
             returnSB.AppendLine(" free_roam_distance: " + free_roam_distance.ToString());
             returnSB.AppendLine(" discovary_distance: " + discovary_distance.ToString());
 

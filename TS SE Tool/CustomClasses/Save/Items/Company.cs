@@ -27,7 +27,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal uint state { get; set; } = 0;
 
-        internal uint state_change_time { get; set; } = 0;
+        internal uint? state_change_time { get; set; } = null; //null = absent from the loaded save (removed in newer game versions), not written back
 
         internal Company()
         { }
@@ -180,7 +180,8 @@ namespace TS_SE_Tool.Save.Items
             if (_version >= (byte)saveVTV.v146)
             {
                 returnSB.AppendLine(" state: " + state.ToString());
-                returnSB.AppendLine(" state_change_time: " + state_change_time.ToString());
+                if (state_change_time != null)
+                    returnSB.AppendLine(" state_change_time: " + state_change_time.ToString());
             }
 
             WriteUnidentifiedLines(returnSB);
