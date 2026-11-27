@@ -87,7 +87,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -124,7 +124,7 @@ namespace TS_SE_Tool.Save.Items
             for (int i = 0; i < offence_valid.Count; i++)
                 returnSB.AppendLine(" offence_valid[" + i + "]: " + offence_valid[i].ToString().ToLower());
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

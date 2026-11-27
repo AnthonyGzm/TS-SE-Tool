@@ -242,7 +242,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -299,7 +299,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" old_hometown: " + old_hometown.ToString());
             returnSB.AppendLine(" profit_log: " + profit_log);
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

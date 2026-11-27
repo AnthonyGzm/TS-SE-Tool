@@ -76,7 +76,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -103,7 +103,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" last_visit: " + last_visit.ToString());
             returnSB.AppendLine(" use_count: " + use_count.ToString());
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

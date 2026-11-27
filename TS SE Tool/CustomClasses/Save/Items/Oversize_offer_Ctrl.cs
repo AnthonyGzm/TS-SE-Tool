@@ -57,7 +57,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -85,7 +85,7 @@ namespace TS_SE_Tool.Save.Items
             for (int i = 0; i < route_offers.Count; i++)
                 returnSB.AppendLine(" route_offers[" + i + "]: " + route_offers[i]);
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

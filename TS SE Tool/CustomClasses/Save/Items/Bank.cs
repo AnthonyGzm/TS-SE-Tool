@@ -160,7 +160,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -199,7 +199,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" sell_players_truck_later: " + sell_players_truck_later.ToString().ToLower());
             returnSB.AppendLine(" sell_players_trailer_later: " + sell_players_trailer_later.ToString().ToLower());
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

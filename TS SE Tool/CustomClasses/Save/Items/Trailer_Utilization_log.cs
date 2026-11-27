@@ -83,7 +83,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -112,7 +112,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" total_transported_cargoes: " + total_transported_cargoes.ToString());
             returnSB.AppendLine(" total_transported_weight: " + total_transported_weight.ToString());
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 

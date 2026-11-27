@@ -115,7 +115,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                UnidentifiedLines.Add(dataLine);
+                                UnidentifiedLines.Add(currentLine);
                                 IO_Utilities.ErrorLogWriter(WriteErrorMsg(tagLine, dataLine));
                                 break;
                             }
@@ -152,7 +152,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" profit_log: " + profit_log.ToString());
             returnSB.AppendLine(" productivity: " + productivity.ToString());
 
-            WriteUnidentifiedLines();
+            WriteUnidentifiedLines(returnSB);
 
             returnSB.AppendLine("}");
 
