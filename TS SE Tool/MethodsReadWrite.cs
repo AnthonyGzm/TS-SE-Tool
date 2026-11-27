@@ -994,6 +994,12 @@ namespace TS_SE_Tool
 
                 PrintAddedJobs();
 
+                //Generate all new content in memory first.
+                //If anything fails here, no file on disk has been touched yet.
+                string newProfileData = MainSaveFileProfileData.isEdited ? MainSaveFileProfileData.PrintOut() : null;
+                string newInfoData = MainSaveFileInfoData.isEdited ? MainSaveFileInfoData.PrintOut() : null;
+                string newSaveData = SiiNunitData.PrintOut(MainSaveFileInfoData.Version);
+
                 //Backup
                 string ProfileFolderPathBackup = Globals.SelectedProfilePath + "\\profile_backup.sii";
                 string SiiInfoPathBackup = Globals.SelectedSavePath + "\\info_backup.sii";
@@ -1003,25 +1009,14 @@ namespace TS_SE_Tool
                 File.Copy(SiiInfoPath, SiiInfoPathBackup, true);
                 File.Copy(SiiSavePath, SiiSavePathBackup, true);
 
-                //Write Profile data
-                if (MainSaveFileProfileData.isEdited)
-                    using (StreamWriter writer = new StreamWriter(ProfileFolderPath, false))
-                    {
-                        writer.Write(MainSaveFileProfileData.PrintOut());
-                    }
+                //Write (each file is replaced only once its new content is fully on disk)
+                if (newProfileData != null)
+                    IO_Utilities.WriteAllTextSafely(ProfileFolderPath, newProfileData);
 
-                //Write Info data
-                if (MainSaveFileInfoData.isEdited)
-                    using (StreamWriter writer = new StreamWriter(SiiInfoPath, false))
-                    {
-                        writer.Write(MainSaveFileInfoData.PrintOut());
-                    }
+                if (newInfoData != null)
+                    IO_Utilities.WriteAllTextSafely(SiiInfoPath, newInfoData);
 
-                //Write Save data
-                using (StreamWriter writer = new StreamWriter(SiiSavePath, false))
-                {
-                    writer.Write(SiiNunitData.PrintOut(MainSaveFileInfoData.Version));
-                }
+                IO_Utilities.WriteAllTextSafely(SiiSavePath, newSaveData);
 
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Info, "message_file_saved");                
             }

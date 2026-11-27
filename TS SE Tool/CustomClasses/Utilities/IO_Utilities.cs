@@ -72,6 +72,37 @@ namespace TS_SE_Tool.Utilities
             }
         }
 
+        /// <summary>
+        /// Writes text to a file without ever leaving the original empty or half-written:
+        /// the content goes to a temporary file next to the target, which then replaces it.
+        /// If anything fails, the original file is left untouched.
+        /// </summary>
+        internal static void WriteAllTextSafely(string _path, string _content)
+        {
+            if (string.IsNullOrWhiteSpace(_content))
+                throw new InvalidDataException("Refusing to write empty content to " + _path);
+
+            string tmpPath = _path + ".tmp";
+
+            try
+            {
+                using (StreamWriter writer = new StreamWriter(tmpPath, false))
+                {
+                    writer.Write(_content);
+                }
+
+                if (File.Exists(_path))
+                    File.Replace(tmpPath, _path, null);
+                else
+                    File.Move(tmpPath, _path);
+            }
+            finally
+            {
+                if (File.Exists(tmpPath))
+                    File.Delete(tmpPath);
+            }
+        }
+
         internal static void LogWriter(string _error)
         {
             try
